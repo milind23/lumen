@@ -8,7 +8,13 @@ OpenAI Codex (GPT-6) in ChatGPT Work Mode helped interpret the brief, draft Type
 
 [AGENTS.md](AGENTS.md) records the repository instructions. It was written during implementation. It keeps HTTP handling, selection rules and provider wiring separate, asks for regression coverage, and reserves builds and test execution for manual runs.
 
-## Plan
+## Planning the product and architecture
+
+I started by choosing a product that could guide the visual design. With lamps, a customer can start with a space such as a reading corner, compare how different lights look in a room and ask sales about one specific piece. That shaped the photography, the table, floor and pendant categories, and the choice to make finish and placement searchable.
+
+During planning, I separated the three areas most likely to change. React owns the presentation. The API reads products through [`ProductSource`](api/catalogue.ts) and sends enquiries through [`NotifySales`](api/app.ts). That separation let me change the photography and branding without touching email delivery.
+
+## Implementation plan
 
 1. Map the five customer actions to observable outcomes, including receipt in the sales inbox.
 2. Build a React client and a Node.js API with shared enquiry validation. Keep product retrieval and notification delivery replaceable.
@@ -42,16 +48,12 @@ The current code checks the count and uniqueness, resolves every configured ID a
 
 ## Feedback from running locally
 
-The original archive placed the source one level below the Git bundle. The first Compose command failed with `no configuration file provided`. The developer’s directory listing showed that the documented starting folder and the actual location of `compose.yaml` differed. The revised package puts Compose, the README and the bundle together. A later `ENOSPC` failure occurred while creating a temporary directory. The [troubleshooting notes](README.md#stop-or-troubleshoot) keep that storage issue separate from the application’s build status.
+The original archive placed the source one level below the Git bundle. The first Compose command failed with `no configuration file provided`. I checked the directory listing and found `compose.yaml` one level below the folder where I had run the command. The revised package puts Compose, the README and the bundle together. A later `ENOSPC` failure occurred while creating a temporary directory. The [troubleshooting notes](README.md#stop-or-troubleshoot) keep that storage issue separate from the application’s build status.
 
-## Verification and time
+## Time spent
 
-The developer reported a successful local application build. No automated pass counts, inbox receipt or timed clean setup have been reported. The [test guide](TESTING.md) distinguishes simulated errors from a real stopped-inbox check.
+I spent **4 hours** on the exercise, one hour over the suggested maximum of three. The split across planning, building, testing and review is still pending.
 
-| Activity | Actual time |
-|---|---|
-| Planning and interpreting the brief | Unreported |
-| Building and refining the UI | Unreported |
-| Testing and troubleshooting | Unreported |
-| Reviewing code and documentation | Unreported |
-| Total | Unreported |
+## Verification
+
+The application built successfully on my Mac. The automated test results, Mailpit receipt and fresh setup time remain unconfirmed. The [test guide](TESTING.md) distinguishes simulated errors from a real stopped-inbox check.

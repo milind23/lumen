@@ -16,9 +16,11 @@ Customers can browse five owner-selected lamps, compare top-rated products by ca
 
 One correction worth reviewing is the home-page selection. The first implementation silently dropped missing IDs. Startup now rejects missing or repeated picks. The regression cases are in `tests/api.test.ts`.
 
-## Verification
+## Time and verification
 
-The developer reported a successful local app build. The following checks still need recorded results.
+I spent **4 hours** on the exercise. Planning included choosing lighting to guide the visual design and deciding how to separate the UI, product source and email provider.
+
+The local application build succeeded. The following checks still need recorded results.
 
 - [ ] Fresh Compose startup within ten minutes
 - [ ] Type checking and 21 API and component cases

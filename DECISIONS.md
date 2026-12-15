@@ -2,6 +2,12 @@
 
 [Architecture](ARCHITECTURE.md) · [Test guide](TESTING.md) · [AI review notes](AI_USAGE.md)
 
+## Why lighting
+
+A customer looking for a reading lamp might start with a room, a finish or a product category. Lumen supports each route. For example, choosing Reading corner in the room guide or searching for `reading corner` leads to Lido. The photograph shows how it fits beside a chair, and the enquiry carries the same product ID to sales.
+
+That choice also shaped the data model. The catalogue stores finish, suggested placement and optional room copy alongside each product. When the design changes, React can present those fields differently. A future product provider will need to supply or map them.
+
 ## Product assumptions
 
 The brief uses “top rated” in two different contexts. On Home, the owner explicitly picks five products. In a category, customers need a ranking among comparable products. These rules can change independently.

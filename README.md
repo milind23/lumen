@@ -2,7 +2,7 @@
 
 A lighting catalogue for customers who want to compare lamps and ask sales about a specific product. The demo includes 12 lamps, five featured products chosen by the owner and a local sales inbox.
 
-[Architecture](ARCHITECTURE.md) · [Decisions](DECISIONS.md) · [Test guide](TESTING.md) · [AI usage](AI_USAGE.md) · [Credits](CREDITS.md)
+[Architecture](ARCHITECTURE.md) · [Decisions](DECISIONS.md) · [Test guide](TESTING.md) · [AI usage](AI_USAGE.md) · [Time spent](AI_USAGE.md#time-spent) · [Credits](CREDITS.md)
 
 ## Run locally
 
