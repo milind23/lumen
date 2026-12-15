@@ -1,28 +1,35 @@
-import { z } from "zod";
-import { product, type Product, type Listing } from "../shared/contracts";
-import inventory from "./inventory.json";
+import type { Product, Listing } from "../shared/contracts";
+import selection from "./selection.json";
 
 export interface ProductSource {
   list(): Promise<Product[]>;
 }
-export const localSource: ProductSource = {
-  async list() {
-    return z.array(product).parse(inventory);
-  },
-};
-const curated = [4, 1, 7, 2, 6];
+
+function resolveSelection(products: Product[], ids: number[]) {
+  return ids.map((id) => {
+    const item = products.find((p) => p.id === id);
+    if (!item) throw new Error("Missing selected product " + id);
+    return item;
+  });
+}
+
+export const categoriesOf = (products: Product[]) => [
+  ...new Set(products.map((p) => p.category)),
+];
+
 export function select(
   products: Product[],
   filter: { q?: string; category?: string },
+  picks = selection,
 ): Listing {
-  const categories = [...new Set(products.map((p) => p.category))];
+  const categories = categoriesOf(products);
   const term = filter.q?.toLowerCase();
   if (term)
     return {
       categories,
       featured: [],
       items: products.filter((p) =>
-        [p.title, p.description, p.category].some((value) =>
+        [p.title + " " + p.category + " lamp", p.description].some((value) =>
           value.toLowerCase().includes(term),
         ),
       ),
@@ -31,14 +38,17 @@ export function select(
     const ranked = products
       .filter((p) => p.category === filter.category)
       .sort((a, b) => b.rating - a.rating || a.id - b.id);
-    return { categories, featured: ranked.slice(0, 1), items: ranked.slice(1) };
+    return { categories, featured: ranked.slice(0, 2), items: ranked.slice(2) };
   }
-  const featured = curated
-    .map((id) => products.find((p) => p.id === id))
-    .filter((p): p is Product => !!p);
+  if (picks.featured.length !== 5 || new Set(picks.featured).size !== 5)
+    throw new Error("Choose five distinct featured IDs in selection.json");
+  const spotlights = resolveSelection(products, picks.spotlights);
+  if (spotlights.some((p) => !p.wide))
+    throw new Error("Each spotlight needs a wide image");
   return {
     categories,
-    featured,
-    items: products.filter((p) => !curated.includes(p.id)),
+    featured: resolveSelection(products, picks.featured),
+    spotlights,
+    items: products.filter((p) => !picks.featured.includes(p.id)),
   };
 }

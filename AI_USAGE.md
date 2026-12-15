@@ -1,18 +1,21 @@
-# AI usage — working record
+# AI usage
 
-OpenAI Codex (GPT-6), ChatGPT Work Mode. AGENTS.md records the working agreements for subsequent edits. It was written during implementation.
+OpenAI Codex (GPT-6) in ChatGPT Work Mode assisted with planning, implementation and review. AGENTS.md records the project conventions, including manual test execution.
 
-## Plan and decisions
+## Plan and key moments
 
-1. Read the four-page challenge and extract the five acceptance flows and review constraints.
-2. The user requested engineering practices, design patterns and architecture. Use explicit product and email boundaries and keep ranking pure.
-3. Revise the initial Fake Store and Tailwind suggestion. Choose deterministic local products and plain CSS to reduce external dependencies.
-4. Model a mail outage and a successful retry in a component test. Keep the enquiry visible until the API confirms handoff.
+1. Read the challenge, identify the five acceptance flows and design one React and Express application.
+2. The candidate asked for design patterns and good engineering practices. Use an injected product provider and an injected sales notification function. Keep ranking and search independent of HTTP.
+3. Review the ambiguity around top-rated products. Separate the owner’s five home picks from numeric ranking in categories.
+4. The candidate challenged the placeholder illustrations and asked for real photography. Retain the lighting domain and use locally stored credited images with matching product descriptions.
+5. Compare the implementation with the acceptance criteria and add regression cases for missing picks, category ordering, unmatched searches and SMTP failure.
 
-## Correction and review still needed
+## Correction caught during review
 
-The initial proposal assumed Fake Store would be the data source. Rereading the brief showed it was optional. This was a scope adjustment. Record a concrete AI mistake discovered during your own review, how you detected it and what you changed before submission.
+The first implementation filtered away missing home products. Tracing the lookup against the requirement for five distinct picks showed that a deleted ID could silently produce four cards and a duplicate ID could repeat a tile. The revised implementation rejects either configuration at startup. Regression cases are included in tests/api.test.ts.
 
-## Time log
+## Review status and time log
 
-Automated drafting took roughly three minutes including planning and source preparation. No tests or builds run by the agent. Replace this draft with actual total time split across planning, building, testing and reviewing, including your own work. Review all generated code and document any further prompts.
+The candidate confirmed that the first Docker version ran on port 3000. The assistant reviewed the revised source and photo assets but could not load the revised UI in the preview browser. No automated test or production build was run by the assistant. A human review, timed setup and end-to-end inbox verification are outstanding.
+
+Before submission, record the actual time spent planning, building, testing and reviewing, including the redesign. Add any further tools, prompts, corrections and verification results from the candidate's review.

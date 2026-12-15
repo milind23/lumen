@@ -10,6 +10,8 @@
     "format": "prettier --write api web shared tests"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "express": "^5.1.0",
     "express-rate-limit": "^8",
     "nodemailer": "^8",
@@ -19,18 +21,18 @@
     "zod": "^4"
   },
   "devDependencies": {
+    "@testing-library/react": "^16",
     "@types/express": "^5",
     "@types/node": "^24",
+    "@types/nodemailer": "^7",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/nodemailer": "^7",
     "@types/supertest": "^6",
+    "jsdom": "^27",
+    "prettier": "^3",
     "supertest": "^7",
     "typescript": "^5.9",
     "vite": "^7",
-    "vitest": "^4",
-    "prettier": "^3",
-    "@testing-library/react": "^16",
-    "jsdom": "^27"
+    "vitest": "^4"
   }
 }

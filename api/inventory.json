@@ -5,8 +5,12 @@
     "category": "Table",
     "price": 185,
     "rating": 4.8,
-    "description": "A low mushroom shade casts a soft pool of light over a bedside table.",
-    "image": "/lights/1.svg"
+    "description": "A smooth mushroom shade and tapered stem diffuse warm light across a bedside table. The white finish keeps the silhouette quiet by day.",
+    "image": "/lights/1.webp",
+    "thumbnail": "/lights/1-sm.webp",
+    "alt": "A white dome lamp glowing beside books and a vase",
+    "focus": 52,
+    "wide": "/lights/1-wide.webp"
   },
   {
     "id": 2,
@@ -14,8 +18,11 @@
     "category": "Table",
     "price": 140,
     "rating": 4.6,
-    "description": "A pleated linen cone with a turned oak stem for quiet reading corners.",
-    "image": "/lights/2.svg"
+    "description": "A pleated dome sits on a solid wood base. The fine ridges catch the light, bringing a little texture to a desk or console.",
+    "image": "/lights/2.webp",
+    "thumbnail": "/lights/2-sm.webp",
+    "alt": "Ribbed white shade on a rounded wood base",
+    "focus": 50
   },
   {
     "id": 3,
@@ -23,8 +30,11 @@
     "category": "Table",
     "price": 210,
     "rating": 4.9,
-    "description": "An opal globe balanced on a cylindrical base of forest green steel.",
-    "image": "/lights/3.svg"
+    "description": "An opal half globe balances on a slim stem. A small black base leaves room for a book and a glass of water on a narrow nightstand.",
+    "image": "/lights/3.webp",
+    "thumbnail": "/lights/3-sm.webp",
+    "alt": "A glowing half globe on a dark cylindrical base",
+    "focus": 50
   },
   {
     "id": 4,
@@ -32,17 +42,24 @@
     "category": "Floor",
     "price": 380,
     "rating": 4.9,
-    "description": "A sweeping brass arm brings warm light over a sofa or armchair.",
-    "image": "/lights/4.svg"
+    "description": "A long curved arm brings a polished brass dome over the edge of a sofa. Its open underside directs light down towards a book or side table.",
+    "image": "/lights/4.webp",
+    "thumbnail": "/lights/4-sm.webp",
+    "alt": "Curved brass floor lamp casting a shadow on a sunlit wall",
+    "focus": 86,
+    "wide": "/lights/4-wide.webp"
   },
   {
     "id": 5,
     "title": "Reed",
     "category": "Floor",
     "price": 295,
-    "rating": 4.7,
-    "description": "A narrow drum in natural linen on a slender charcoal pedestal.",
-    "image": "/lights/5.svg"
+    "rating": 4.8,
+    "description": "Two nested shades soften the light over a reading chair. The muted bronze finish picks up the colours of the room.",
+    "image": "/lights/5.webp",
+    "thumbnail": "/lights/5-sm.webp",
+    "alt": "A metal dome with a smaller globe underneath beside a rust chair",
+    "focus": 50
   },
   {
     "id": 6,
@@ -50,8 +67,11 @@
     "category": "Floor",
     "price": 320,
     "rating": 4.5,
-    "description": "A wide enamel shade and a weighted foot in deep ocean blue.",
-    "image": "/lights/6.svg"
+    "description": "Stacked ivory shades reflect light down the slender stem. Place it beside a deep armchair for a warm evening glow.",
+    "image": "/lights/6.webp",
+    "thumbnail": "/lights/6-sm.webp",
+    "alt": "Layered shades beside a leather sofa in a sunlit corner",
+    "focus": 31
   },
   {
     "id": 7,
@@ -59,25 +79,71 @@
     "category": "Pendant",
     "price": 245,
     "rating": 4.9,
-    "description": "A suspended terracotta dome with a warm ivory interior for dining spaces.",
-    "image": "/lights/7.svg"
+    "description": "A series of rounded rings forms a sculptural tiered pendant. Light escapes between the layers, spreading a soft glow over a dining table.",
+    "image": "/lights/7.webp",
+    "thumbnail": "/lights/7-sm.webp",
+    "alt": "Warm tiered pendant with concentric ivory rings",
+    "focus": 75,
+    "wide": "/lights/7-wide.webp"
   },
   {
     "id": 8,
     "title": "Bell",
     "category": "Pendant",
     "price": 190,
-    "rating": 4.6,
-    "description": "A flared olive shade directs light down onto a kitchen island.",
-    "image": "/lights/8.svg"
+    "rating": 4.8,
+    "description": "A brushed gold bell shade with a narrow opening directs a pool of light onto a counter. Shown in a cluster, priced individually.",
+    "image": "/lights/8.webp",
+    "thumbnail": "/lights/8-sm.webp",
+    "alt": "A group of brushed gold bell shades hanging at different heights",
+    "focus": 50
   },
   {
     "id": 9,
     "title": "Pearl",
     "category": "Pendant",
     "price": 225,
-    "rating": 4.8,
-    "description": "A frosted glass sphere suspended from a slim brass socket.",
-    "image": "/lights/9.svg"
+    "rating": 4.7,
+    "description": "A frosted glass globe hangs from a single black cord. Its simple shape works over a landing or in a tall entrance hall.",
+    "image": "/lights/9.webp",
+    "thumbnail": "/lights/9-sm.webp",
+    "alt": "A glowing globe suspended from a wooden ceiling",
+    "focus": 51
+  },
+  {
+    "id": 10,
+    "title": "Kumo",
+    "category": "Table",
+    "price": 158,
+    "rating": 4.5,
+    "description": "Fine ribs run around a delicate paper lantern. Three wire legs lift it clear of a shelf and let a little light spill underneath.",
+    "image": "/lights/10.webp",
+    "thumbnail": "/lights/10-sm.webp",
+    "alt": "A paper lantern with wire legs on a wooden sideboard",
+    "focus": 20
+  },
+  {
+    "id": 11,
+    "title": "Pillar",
+    "category": "Floor",
+    "price": 350,
+    "rating": 4.6,
+    "description": "A tapered black column meets a shallow disc of light. The small footprint fits neatly between a sofa and the wall.",
+    "image": "/lights/11.webp",
+    "thumbnail": "/lights/11-sm.webp",
+    "alt": "A tall black floor lamp with a flat circular shade beside a sofa",
+    "focus": 40
+  },
+  {
+    "id": 12,
+    "title": "Dew",
+    "category": "Pendant",
+    "price": 175,
+    "rating": 4.6,
+    "description": "A clear glass shade leaves the filament in view. The black socket and fine cable keep the profile simple above a kitchen island.",
+    "image": "/lights/12.webp",
+    "thumbnail": "/lights/12-sm.webp",
+    "alt": "A visible filament inside a clear glass sphere",
+    "focus": 46
   }
 ]

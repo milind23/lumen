@@ -1,20 +1,19 @@
-# Decisions and assumptions
+# Product and engineering decisions
 
-## What does top rated mean?
+## What does “top rated” mean?
 
-The owner chooses five home products. IDs in curated define that order even when a higher-rated product exists. Categories feature the highest rating, break ties by lower ID and list the rest once. A catalogue change that removes a curated ID requires updating the list and its test. There is no admin UI.
+The home page reflects the owner’s explicit choice. Five distinct product IDs in api/selection.json determine the order. The local adapter checks for invalid selections before serving requests. The spotlight cycles manually through wide photographs of selected lamps, each linked to its detail page. The five grid tiles remain visible independently of that control.
 
-Search is global, trimmed, case-insensitive substring matching across name, description or category. Empty queries are invalid. Prices are USD. A name and email are required, with an optional message.
+On a category page the two highest numeric ratings earn a label. Lower IDs break ties. Each of the three categories has four products, so there are also two additional options. Search is global, trimmed and case-insensitive. A literal substring in the display name (including the category and word “lamp”) or description counts. Empty searches are invalid. Prices are in USD and the inventory is fictional.
 
-## Design and trade-offs
+## Design boundaries
 
-- A single deployable service keeps setup short. URL query parameters support bookmarks and back navigation at the cost of page reloads.
-- Nine original lamp records and local SVG illustrations keep results deterministic. Fake Store is optional in the brief. The client requests all product metadata from Express. Static artwork comes from the same server.
-- ProductSource is a port. The JSON adapter validates records. To switch providers, map remote fields into Product, handle timeouts and revisit local image paths and curated IDs. At larger scale replace full list reads with provider queries and pagination.
-- The pure select function implements ranking and search. Dependency injection lets HTTP tests use the same rules without an SMTP connection. NotifySales is a function port, with Nodemailer as its adapter. No generic repository hierarchy or service container is needed.
-- SMTP acceptance triggers success. Mailpit is the local sales inbox. There is no guarantee of external delivery. A timeout after acceptance can lead to duplicate mail on retry. No contact database is retained by the app.
-- Plain CSS keeps styling separate without a utility framework. Form validation is shared. The server limits request size and enquiry frequency per IP. This in-memory limiter is for one instance.
+- The brief allows a substitute for Fake Store. A local fixture makes review predictable. Twelve lamps provide three recognisable categories and a consistent visual identity. Small WebP tiles, larger detail shots and three wide images are served locally. Manual spotlight controls avoid automatic motion. Plain CSS centralises the type, colour and layout decisions.
+- Express serves static files and the API in one container. The client fetches all product records via the API. Standard links make results bookmarkable and keep browser navigation simple. The trade-off is a document load on navigation.
+- ProductSource represents a list provider. The local adapter validates the JSON. The select function implements search and ranking independently of Express. To change providers, inject an adapter that maps remote records into Product, reconcile the featured IDs and make an explicit decision about image hosting. At larger scale replace list scans with filtered queries and pagination.
+- NotifySales is an injected function. The server resolves the product, builds a plain-text message and selects the recipient. A name and email are required. The sender address is fixed and the customer's email becomes Reply-To. The application stores no contact database. Local Mailpit is the sales inbox for the demo.
+- HTTP 204 follows successful SMTP handoff. On rejection the form retains the draft. An ambiguous delivery timeout could still produce a duplicate on retry. The process-local enquiry limiter and request size limit suit one local instance.
 
-## Another day
+## Scope and another day
 
-First automate the browser-to-Mailpit flow and check keyboard navigation and small screens. Before public deployment, configure TLS, authenticated SMTP, abuse controls and retention. Add durable enquiry storage with idempotency and delivery tracking if lost or repeated enquiries become unacceptable.
+There is no checkout, account system or admin interface. The business goal ends with an enquiry. With another day, automate browser-to-inbox verification, check keyboard and mobile navigation with users and refine image crops. Before public use, configure authenticated SMTP, TLS, retention and abuse controls. Introduce an outbox and idempotency when durable delivery and deduplication become requirements.

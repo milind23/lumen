@@ -1,4 +1,5 @@
 import { z } from "zod";
+const photo = z.string().regex(/^\/lights\/[a-z0-9-]+\.webp$/);
 export const product = z.object({
   id: z.number().int().positive(),
   title: z.string().min(1),
@@ -6,7 +7,11 @@ export const product = z.object({
   price: z.number().positive(),
   rating: z.number().min(0).max(5),
   description: z.string().min(1),
-  image: z.string().regex(/^\/lights\/[a-z0-9-]+\.svg$/),
+  image: photo,
+  thumbnail: photo,
+  wide: photo.optional(),
+  alt: z.string().min(1),
+  focus: z.number().min(0).max(100),
 });
 export type Product = z.infer<typeof product>;
 export const enquiry = z.strictObject({
@@ -25,4 +30,7 @@ export type Listing = {
   categories: string[];
   featured: Product[];
   items: Product[];
+  spotlights?: Product[];
 };
+
+export type Detail = Product & { categories: string[] };

@@ -1,20 +1,36 @@
-# Lumen — lighting catalogue
+# Lumen
 
-A React + TypeScript client and Express 5 + TypeScript API. One language lets the form and server share validation. Vite builds the client, Express serves it alongside the API, and Mailpit captures SMTP mail locally. No accounts or keys required.
+A lighting catalogue with five hand-picked products, category rankings, search and sales enquiries. React and TypeScript share the validation contract with Express. Express is enough for three API routes and serves the Vite output from the same origin. Mailpit lets a reviewer inspect real SMTP messages locally without signing up for a service.
 
-## Run
+## Run locally
 
-From this directory with Docker Desktop or Docker Engine and Compose v2 running, use
+Start Docker Desktop or Docker Engine with Compose v2. In the directory containing this README and compose.yaml, run
 
 ```sh
 docker compose up --build
 ```
 
-Open http://localhost:3000 and the sales inbox at http://localhost:8025. First startup needs network access for images and npm packages. Optional configuration is in .env.example. Mail stays in Mailpit even when you change SALES_EMAIL. Use fictitious contact details. Stop with Ctrl+C and run `docker compose down` to remove the containers and inbox.
+Open [Lumen](http://localhost:3000) and the [local sales inbox](http://localhost:8025). The initial Docker and npm downloads require network access. Product data, photography and fonts are local. No API keys, sign-in or configuration are required. Use fictitious contact information.
 
-## Review locally
+- If port 3000, 8025 or 1025 is taken by another copy, stop that copy with Ctrl+C or run `docker compose stop` in its directory.
+- If Compose cannot reach Docker on macOS, run `open -a Docker` and wait for the engine to start.
+- To change the receiving address, copy .env.example to .env and set SALES_EMAIL. Mailpit captures all mail locally.
+- Stop with Ctrl+C. Running `docker compose down` removes the containers and the temporary inbox.
 
-With Node 24 and npm, run these commands from the project root. Tests use injected mail functions and require no running containers.
+## Walkthrough
+
+| Action | Expected result |
+|---|---|
+| Open Home | Sola, Bell, Arc, Fold and Halo in the featured grid. The large photo links to a product. |
+| Open Table | Orbit and Sola have top-rated labels. Fold and Kumo follow. |
+| Search for `MuShRoOm` | Only Sola appears. An unmatched term offers a way back to all lights. |
+| Click Sola | A dedicated page shows the photo, description, price and rating. |
+| Click Enquire | Required name and email, optional message. Submit once and confirm the thank-you message and one email with the product ID, correct reply address and message in Mailpit. |
+| Stop Mailpit with `docker compose stop inbox` and submit again from a freshly opened product | Form values remain. No thank-you message appears. Run `docker compose start inbox` and retry. |
+
+## Local checks
+
+With Node 24 and npm, run the following from the project root. The tests use injected mail functions. The walkthrough covers actual SMTP receipt.
 
 ```sh
 npm ci
@@ -23,13 +39,8 @@ npm test
 npm run build
 ```
 
-For local development outside Docker, start only the inbox with `docker compose up -d inbox`, then use `npm start` after building. Rebuild after client edits. Stop the full Compose stack first to free port 3000.
+For development without the app container, run `docker compose up -d inbox` and then `npm start` after building. Rebuild after client edits. Stop any other app instance first.
 
-## Manual walkthrough
+## Change the catalogue
 
-1. Verify five studio picks, then open Table. Orbit should lead, followed by Sola and Fold.
-2. Search for mushroom. Only Sola should remain. Open the tile and submit an enquiry.
-3. Verify the thank-you message and one email containing the correct product, reply address and message in Mailpit.
-4. Stop the inbox with `docker compose stop inbox`. Reload the detail page and submit again. Expect an error with the form preserved. Restart with `docker compose start inbox` and retry.
-
-See DECISIONS.md for assumptions and AI_USAGE.md for review notes. This is a local demo. Timing, Docker startup and the walkthrough still require verification.
+Edit the five IDs in [selection.json](api/selection.json) to change the home page order. The separate spotlight list refers to products with wide photos. Edit [inventory.json](api/inventory.json) for product records. Rebuild the container to pick up changes. See [decisions](DECISIONS.md), [photo credits](CREDITS.md) and [AI usage](AI_USAGE.md).

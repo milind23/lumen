@@ -2,7 +2,7 @@ import express from "express";
 import { rateLimit } from "express-rate-limit";
 import { z } from "zod";
 import { enquiry, type Enquiry, type Product } from "../shared/contracts";
-import { select, type ProductSource } from "./catalogue";
+import { categoriesOf, select, type ProductSource } from "./catalogue";
 export type NotifySales = (contact: Enquiry, product: Product) => Promise<void>;
 const query = z
   .strictObject({
@@ -20,11 +20,10 @@ export function createApp(source: ProductSource, notify: NotifySales) {
     res.json(select(await source.list(), filter.data));
   });
   app.get("/api/products/:id", async (req, res) => {
-    const item = (await source.list()).find(
-      (p) => String(p.id) === req.params.id,
-    );
+    const products = await source.list();
+    const item = products.find((p) => String(p.id) === req.params.id);
     if (!item) return res.sendStatus(404);
-    res.json(item);
+    res.json({ ...item, categories: categoriesOf(products) });
   });
   app.post(
     "/api/enquiries",

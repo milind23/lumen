@@ -1,16 +1,20 @@
-## Add a browsable lighting catalogue and sales enquiries
+## Add the Lumen lighting catalogue and local sales inbox
 
-The home page shows five editorial picks. Categories rank lights independently. Search and product details lead to a validated enquiry sent to a local sales inbox.
+A visitor can browse five owner-selected lamps, compare ranked categories, search, inspect a lamp and contact sales. Every product lookup goes through Express. Mailpit captures enquiries locally. Failure leaves the contact form intact.
 
-ProductSource and NotifySales isolate the two dependencies expected to change. The included catalogue uses nine local fixtures. Mailpit captures enquiries without sending external email.
+## Decisions for review
 
-## Reviewer walkthrough
+- Home is curated. Category pages label the two highest ratings and show the remaining options once.
+- Local photos and inventory keep the demo independent of external product services.
+- ProductSource and NotifySales isolate the data source and mail provider. There is no cart or account flow.
 
-Run Docker Compose as described in README.md. Search for mushroom, open Sola, send an enquiry and inspect Mailpit. Repeat with the inbox stopped to check that failed submissions retain form values.
+## Walkthrough
 
-## Verification before submission
+Use the Docker command in README.md. Open Table, search for mushroom and enquire about Sola. Inspect the product ID, reply address and body in Mailpit. Repeat with the inbox stopped to check failure handling.
 
-- [ ] Type checking, API and component tests
-- [ ] Clean Docker startup under ten minutes
-- [ ] Desktop and mobile walkthrough including SMTP failure
-- [ ] Personal review, AI corrections and actual time recorded
+## Verification to record
+
+- [ ] Type checking, API and React tests
+- [ ] Clean Compose startup in under ten minutes
+- [ ] Desktop and mobile review, including successful delivery and SMTP failure
+- [ ] Personal code review, AI notes and actual time spent
