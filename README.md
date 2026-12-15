@@ -2,19 +2,19 @@
 
 A lighting catalogue for customers who want to compare lamps and ask sales about a specific product. The demo includes 12 lamps, five featured products chosen by the owner and a local sales inbox.
 
-[Architecture](ARCHITECTURE.md) · [Decisions](DECISIONS.md) · [Test guide](TESTING.md) · [AI usage](AI_USAGE.md) · [Time spent](AI_USAGE.md#time-spent) · [Credits](CREDITS.md)
-
 ## Run locally
 
-Start Docker Desktop or Docker Engine with Compose v2. From the folder containing `compose.yaml`, run
+Start Docker Desktop. Run these commands in order.
 
 ```sh
+git clone --branch feature/catalogue https://github.com/milind23/lumen.git
+cd lumen
 docker compose up --build
 ```
 
-Open [Lumen](http://localhost:3000) and [Mailpit](http://localhost:8025). The first run downloads images and npm packages. The catalogue, photographs and fonts ship with the app. No account, API key or local Node installation is required for this path.
+Open [Lumen](http://localhost:3000) and [Mailpit](http://localhost:8025). Press `Ctrl+C` to stop.
 
-Use fictional contact details. Mailpit captures messages locally. To change the address shown in the inbox, copy [.env.example](.env.example) to `.env` and set `SALES_EMAIL`. Changing that address still routes mail to Mailpit.
+[Architecture](ARCHITECTURE.md) · [Decisions](DECISIONS.md) · [Test guide](TESTING.md) · [AI usage](AI_USAGE.md) · [Time spent](AI_USAGE.md#time-spent) · [Credits](CREDITS.md)
 
 ## Try the five flows
 
@@ -46,7 +46,11 @@ React keeps the product tiles, shortlist and enquiry form in separate components
 
 The [architecture walkthrough](ARCHITECTURE.md) follows the request paths and maps the design patterns to source files. The [decision record](DECISIONS.md) explains what changes when the product source, visual design or email provider changes.
 
-## Check the implementation
+## Optional configuration
+
+Mailpit captures enquiries locally. Use fictional contact details. To change the recipient, copy [.env.example](.env.example) to `.env` and set `SALES_EMAIL`.
+
+## Optional development checks
 
 Use Node 24 and npm in a second terminal for development checks.
 
@@ -64,6 +68,7 @@ For local development with only Mailpit in Docker, stop the full stack, run `doc
 ## Stop or troubleshoot
 
 - Stop the stack with Ctrl+C. Running `docker compose down` removes the containers and temporary inbox.
+- If Compose reports `pull access denied` for the catalogue after a folder change, run `docker compose up --build` in the new folder.
 - If a port is occupied, check for another copy using ports 3000, 8025 or 1025. Stop that copy from its project folder.
 - For a daemon connection error, start Docker and wait until `docker info` succeeds.
 - If the catalogue reports `ENOSPC` while creating its temporary directory, check free space on the host and in Docker Desktop. Inspect usage with `docker system df`. The startup log is available through `docker compose logs catalogue`.

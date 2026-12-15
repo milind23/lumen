@@ -27,11 +27,11 @@ These are paraphrased requests and review questions. The commit IDs refer to the
 
 | Direction or review question | What changed | Where to inspect |
 |---|---|---|
-| Which parts are expected to change after the demo? | The implementation isolates the catalogue source and sales sender. The original suggestion of a live Fake Store dependency gave way to a local adapter for predictable review. | `d51e362` · [application factory](api/app.ts) |
-| What happens if the owner’s list contains a deleted or repeated product? | The original lookup silently returned fewer than five distinct products. Startup validation and regression cases now cover the invalid selections. | `ac20c71` · [selection rules](api/catalogue.ts) and [tests](tests/api.test.ts) |
-| Why sell lamps, and would real photographs improve the design? | The lighting domain stayed. Locally served images replaced placeholder illustrations. Four lamps per category make leaders and additional choices easy to demonstrate. | `ac20c71` · [inventory](api/inventory.json) and [credits](CREDITS.md) |
-| The original radial mark resembled another product. How could the identity feel specific to lighting? | A pendant silhouette replaced the radial icon. The room guide and shortlist give visitors two ways to return to an existing product page. | `30f15c8` · [brand component](web/ui.tsx) and [room guide](web/RoomGuide.tsx) |
-| Can a test prove the sales inbox received the right message? | The browser scenario adds a unique marker, submits a synthetic enquiry and looks for one matching Mailpit email. A separate case simulates failure and retry. | `bab2643` · [browser scenarios](e2e/catalogue.pw.ts) |
+| Which parts are expected to change after the demo? | The implementation isolates the catalogue source and sales sender. The original suggestion of a live Fake Store dependency gave way to a local adapter for predictable review. | `d0a9dc8` · [application factory](api/app.ts) |
+| What happens if the owner’s list contains a deleted or repeated product? | The original lookup silently returned fewer than five distinct products. Startup validation and regression cases now cover the invalid selections. | `3378517` · [selection rules](api/catalogue.ts) and [tests](tests/api.test.ts) |
+| Why sell lamps, and would real photographs improve the design? | The lighting domain stayed. Locally served images replaced placeholder illustrations. Four lamps per category make leaders and additional choices easy to demonstrate. | `3378517` · [inventory](api/inventory.json) and [credits](CREDITS.md) |
+| The original radial mark resembled another product. How could the identity feel specific to lighting? | A pendant silhouette replaced the radial icon. The room guide and shortlist give visitors two ways to return to an existing product page. | `ecb0b7b` · [brand component](web/ui.tsx) and [room guide](web/RoomGuide.tsx) |
+| Can a test prove the sales inbox received the right message? | The browser scenario adds a unique marker, submits a synthetic enquiry and looks for one matching Mailpit email. A separate case simulates failure and retry. | `d5df43a` · [browser scenarios](e2e/catalogue.pw.ts) |
 
 ## A correction in the generated code
 
@@ -40,8 +40,8 @@ The first version translated “show these five” into a lookup followed by a f
 The earlier implementation is visible in Git.
 
 ```sh
-git show d51e362:api/catalogue.ts
-git diff d51e362 ac20c71 -- api/catalogue.ts tests/api.test.ts
+git show d0a9dc8:api/catalogue.ts
+git diff d0a9dc8 3378517 -- api/catalogue.ts tests/api.test.ts
 ```
 
 The current code checks the count and uniqueness, resolves every configured ID and rejects a missing record. [The local adapter](api/local-source.ts) evaluates that selection before the server starts. Tests exercise both a duplicate and a missing ID. The trade-off is deliberate. A configuration mistake now blocks startup and identifies the invalid selection.

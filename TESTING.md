@@ -18,11 +18,7 @@ These links identify checks in the repository. Their presence alone does not est
 
 ## Setup
 
-Use the directory containing compose.yaml. If an older Lumen is running, use `docker compose stop` from its folder first. Start Docker Desktop on macOS, then run the following command in the new project.
-
-```sh
-docker compose up --build
-```
+For a fresh checkout, follow the [three setup commands](README.md#run-locally). If an older copy is running, stop it with `docker compose stop` in its project folder first.
 
 Open the [catalogue](http://localhost:3000) and [Mailpit](http://localhost:8025). Use fictitious contact details. The default recipient is sales@lumen.test. Mailpit captures these messages locally.
 

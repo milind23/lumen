@@ -2,11 +2,23 @@
 
 Customers can browse five owner-selected lamps, compare top-rated products by category, search the full catalogue and enquire about one lamp. The local sales inbox makes the complete flow reviewable without credentials.
 
-## Review in three steps
+## Run locally
 
-1. Run `docker compose up --build`. Open [Lumen](http://localhost:3000) and [Mailpit](http://localhost:8025).
-2. Open Table and sort by lowest price. Fold moves first while Orbit and Sola keep their badges. Home still has its original five picks.
-3. Search for `mushroom`, open Sola and send a fictional enquiry. Check the confirmation, product ID, message and reply address in Mailpit.
+Start Docker Desktop. Run these commands in order.
+
+```sh
+git clone --branch feature/catalogue https://github.com/milind23/lumen.git
+cd lumen
+docker compose up --build
+```
+
+Open [Lumen](http://localhost:3000) and [Mailpit](http://localhost:8025). Press `Ctrl+C` to stop.
+
+## Review the five flows
+
+1. On Home, check the five featured lamps. Open Table and sort by lowest price. Fold moves first while Orbit and Sola keep their badges.
+2. Search for `mushroom`. Open Sola and refresh the page to confirm that the product link still works.
+3. Send a fictional enquiry. Check the thank-you message in Lumen and the product ID, message and reply address in Mailpit.
 
 ## Engineering choices
 
@@ -27,4 +39,4 @@ The local application build succeeded. The following checks still need recorded 
 - [ ] Nine Chromium scenarios, including a matching message in Mailpit
 - [ ] Stopped-inbox recovery and keyboard walkthrough
 
-See `ARCHITECTURE.md` for the request diagrams, `DECISIONS.md` for trade-offs, `TESTING.md` for reproducible checks and `AI_USAGE.md` for the review history.
+[Architecture](https://github.com/milind23/lumen/blob/feature/catalogue/ARCHITECTURE.md) · [Decisions](https://github.com/milind23/lumen/blob/feature/catalogue/DECISIONS.md) · [Test guide](https://github.com/milind23/lumen/blob/feature/catalogue/TESTING.md) · [AI usage](https://github.com/milind23/lumen/blob/feature/catalogue/AI_USAGE.md)
