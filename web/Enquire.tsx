@@ -3,7 +3,7 @@ import { Arrow } from "./ui";
 import { enquiry } from "../shared/contracts";
 export function Enquire({ id }: { id: number }) {
   const [state, set] = useState<
-    "closed" | "open" | "busy" | "done" | "invalid" | "failed"
+    "closed" | "open" | "busy" | "done" | "invalid" | "failed" | "limited"
   >("closed");
   if (state === "closed")
     return (
@@ -31,6 +31,7 @@ export function Enquire({ id }: { id: number }) {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(data.data),
           });
+          if (response.status === 429) return set("limited");
           set(response.status === 204 ? "done" : "failed");
         } catch {
           set("failed");
@@ -66,6 +67,11 @@ export function Enquire({ id }: { id: number }) {
       </fieldset>
       {state === "invalid" && (
         <p role="alert">Check your name and email address.</p>
+      )}
+      {state === "limited" && (
+        <p role="alert">
+          Too many enquiries. Wait a minute before trying again.
+        </p>
       )}
       {state === "failed" && (
         <p role="alert">

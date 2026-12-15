@@ -29,9 +29,12 @@ export function select(
       categories,
       featured: [],
       items: products.filter((p) =>
-        [p.title + " " + p.category + " lamp", p.description].some((value) =>
-          value.toLowerCase().includes(term),
-        ),
+        [
+          p.title + " " + p.category + " lamp",
+          p.description,
+          p.finish,
+          p.placement,
+        ].some((value) => value.toLowerCase().includes(term)),
       ),
     };
   if (filter.category) {

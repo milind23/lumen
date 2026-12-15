@@ -10,7 +10,9 @@
     "thumbnail": "/lights/1-sm.webp",
     "alt": "A white dome lamp glowing beside books and a vase",
     "focus": 52,
-    "wide": "/lights/1-wide.webp"
+    "wide": "/lights/1-wide.webp",
+    "finish": "Chalk white",
+    "placement": "Bedside table"
   },
   {
     "id": 2,
@@ -22,7 +24,9 @@
     "image": "/lights/2.webp",
     "thumbnail": "/lights/2-sm.webp",
     "alt": "Ribbed white shade on a rounded wood base",
-    "focus": 50
+    "focus": 50,
+    "finish": "Wood & ivory",
+    "placement": "Hall console"
   },
   {
     "id": 3,
@@ -34,7 +38,13 @@
     "image": "/lights/3.webp",
     "thumbnail": "/lights/3-sm.webp",
     "alt": "A glowing half globe on a dark cylindrical base",
-    "focus": 50
+    "focus": 50,
+    "finish": "Opal & black",
+    "placement": "Nightstand",
+    "guide": {
+      "title": "Bedside",
+      "copy": "Orbit leaves space on the nightstand for a book. Its opal shade casts a gentle glow across the bedside."
+    }
   },
   {
     "id": 4,
@@ -47,7 +57,9 @@
     "thumbnail": "/lights/4-sm.webp",
     "alt": "Curved brass floor lamp casting a shadow on a sunlit wall",
     "focus": 86,
-    "wide": "/lights/4-wide.webp"
+    "wide": "/lights/4-wide.webp",
+    "finish": "Polished brass",
+    "placement": "Reading chair"
   },
   {
     "id": 5,
@@ -59,7 +71,9 @@
     "image": "/lights/5.webp",
     "thumbnail": "/lights/5-sm.webp",
     "alt": "A metal dome with a smaller globe underneath beside a rust chair",
-    "focus": 50
+    "focus": 50,
+    "finish": "Soft bronze",
+    "placement": "Lounge"
   },
   {
     "id": 6,
@@ -71,7 +85,13 @@
     "image": "/lights/6.webp",
     "thumbnail": "/lights/6-sm.webp",
     "alt": "Layered shades beside a leather sofa in a sunlit corner",
-    "focus": 31
+    "focus": 31,
+    "finish": "Warm ivory",
+    "placement": "Reading corner",
+    "guide": {
+      "title": "Reading corner",
+      "copy": "Set Lido beside an armchair. The stacked shades soften the light at eye level and leave the seat free of overhead glare."
+    }
   },
   {
     "id": 7,
@@ -84,7 +104,9 @@
     "thumbnail": "/lights/7-sm.webp",
     "alt": "Warm tiered pendant with concentric ivory rings",
     "focus": 75,
-    "wide": "/lights/7-wide.webp"
+    "wide": "/lights/7-wide.webp",
+    "finish": "Ivory",
+    "placement": "Dining table"
   },
   {
     "id": 8,
@@ -96,7 +118,9 @@
     "image": "/lights/8.webp",
     "thumbnail": "/lights/8-sm.webp",
     "alt": "A group of brushed gold bell shades hanging at different heights",
-    "focus": 50
+    "focus": 50,
+    "finish": "Brushed gold",
+    "placement": "Kitchen counter"
   },
   {
     "id": 9,
@@ -108,7 +132,13 @@
     "image": "/lights/9.webp",
     "thumbnail": "/lights/9-sm.webp",
     "alt": "A glowing globe suspended from a wooden ceiling",
-    "focus": 51
+    "focus": 51,
+    "finish": "Frosted glass",
+    "placement": "Entrance hall",
+    "guide": {
+      "title": "Entrance hall",
+      "copy": "Hang Pearl where the ceiling opens up. The fine cord draws the eye upward and its frosted globe lights the entry from every side."
+    }
   },
   {
     "id": 10,
@@ -120,7 +150,9 @@
     "image": "/lights/10.webp",
     "thumbnail": "/lights/10-sm.webp",
     "alt": "A paper lantern with wire legs on a wooden sideboard",
-    "focus": 20
+    "focus": 20,
+    "finish": "Rice paper",
+    "placement": "Sideboard"
   },
   {
     "id": 11,
@@ -132,7 +164,9 @@
     "image": "/lights/11.webp",
     "thumbnail": "/lights/11-sm.webp",
     "alt": "A tall black floor lamp with a flat circular shade beside a sofa",
-    "focus": 40
+    "focus": 40,
+    "finish": "Matte black",
+    "placement": "Living room"
   },
   {
     "id": 12,
@@ -144,6 +178,8 @@
     "image": "/lights/12.webp",
     "thumbnail": "/lights/12-sm.webp",
     "alt": "A visible filament inside a clear glass sphere",
-    "focus": 46
+    "focus": 46,
+    "finish": "Clear glass",
+    "placement": "Kitchen island"
   }
 ]

@@ -22,17 +22,7 @@ export function Arrow({
 export function Brand() {
   return (
     <a className="brand" href="/" aria-label="Lumen home">
-      <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
-        {Array.from({ length: 20 }, (_, i) => (
-          <path
-            key={i}
-            d="M20 1v13"
-            transform={"rotate(" + i * 18 + " 20 20)"}
-            stroke="currentColor"
-            strokeWidth="2.35"
-          />
-        ))}
-      </svg>
+      <img src="/lumen.png" width="40" height="40" alt="" />
       Lumen
     </a>
   );

@@ -7,6 +7,11 @@ export const product = z.object({
   price: z.number().positive(),
   rating: z.number().min(0).max(5),
   description: z.string().min(1),
+  finish: z.string().min(1),
+  placement: z.string().min(1),
+  guide: z
+    .object({ title: z.string().min(1), copy: z.string().min(1) })
+    .optional(),
   image: photo,
   thumbnail: photo,
   wide: photo.optional(),

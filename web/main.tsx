@@ -2,8 +2,9 @@ import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import type { Detail, Listing } from "../shared/contracts";
 import { Catalogue } from "./Catalogue";
-import { Enquire } from "./Enquire";
-import { Brand, Arrow, Rating, categoryUrl } from "./ui";
+import { ProductPage } from "./ProductPage";
+import { Shortlist, Heart, useSaved } from "./Shortlist";
+import { Brand, Arrow, categoryUrl } from "./ui";
 import "@fontsource-variable/dm-sans";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
@@ -13,7 +14,8 @@ const params = new URLSearchParams(location.search);
 const id = params.get("product");
 const term = params.get("q")?.trim() || "";
 const category = term ? "" : params.get("category") || "";
-const all = params.has("all") && !term && !category;
+const saved = params.has("saved") && !term && !category;
+const all = params.has("all") && !term && !category && !saved;
 const filter = term
   ? "?q=" + encodeURIComponent(term)
   : category
@@ -30,6 +32,7 @@ function Header({
   categories: string[];
   active: string;
 }) {
+  const { ids } = useSaved();
   const links = [
     ["Home", "/"],
     ["All lighting", "?all"],
@@ -50,63 +53,56 @@ function Header({
             </a>
           ))}
         </nav>
-        <form role="search" action="/" className="search">
-          <input
-            name="q"
-            type="search"
-            placeholder="Search lights"
-            aria-label="Search lights"
-            defaultValue={term}
-            maxLength={100}
-            pattern=".*\S.*"
-            required
-          />
-          <button aria-label="Search">
-            <svg
-              viewBox="0 0 24 24"
-              width="21"
-              height="21"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              aria-hidden="true"
-            >
-              <circle cx="10" cy="10" r="7.2" />
-              <path d="m15 15 6 6" />
-            </svg>
-          </button>
-        </form>
+        <div className="tools">
+          <form role="search" action="/" className="search">
+            <input
+              name="q"
+              type="search"
+              placeholder="Search lights"
+              aria-label="Search lights"
+              defaultValue={term}
+              maxLength={100}
+              pattern={String.raw`.*\S.*`}
+              title="Enter a word or phrase"
+              required
+            />
+            <button aria-label="Search">
+              <svg
+                viewBox="0 0 24 24"
+                width="21"
+                height="21"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="7.2" />
+                <path d="m15 15 6 6" />
+              </svg>
+            </button>
+          </form>
+          <a
+            className="saved-link"
+            aria-current={saved ? "page" : undefined}
+            href="?saved"
+            aria-label={"Saved lights (" + ids.length + ")"}
+            title="Saved lights"
+          >
+            <Heart filled={saved} />
+            {ids.length > 0 && <span>{ids.length}</span>}
+          </a>
+        </div>
       </div>
     </header>
   );
 }
 
-function ProductPage({ product: p }: { product: Detail }) {
-  return (
-    <article className="wrap">
-      <a className="back" href={categoryUrl(p.category)}>
-        <Arrow direction="left" />
-        {p.category} lamps
-      </a>
-      <div className="detail">
-        <img
-          src={p.image}
-          alt={p.alt}
-          style={{ objectPosition: p.focus + "% center" }}
-        />
-        <section>
-          <div className="row">
-            <span className="kicker">{p.category} lamp</span>
-            <Rating value={p.rating} />
-          </div>
-          <h1>{p.title}</h1>
-          <strong className="price">${p.price} USD</strong>
-          <p>{p.description}</p>
-          <Enquire id={p.id} />
-        </section>
-      </div>
-    </article>
-  );
+function pageTitle(data: Listing | Detail) {
+  if ("id" in data) return data.title + " " + data.category + " Lamp";
+  if (term) return "Search for " + term;
+  if (category) return category + " lamps";
+  if (saved) return "Saved lights";
+  return all ? "All lighting" : "Lighting studio";
 }
 
 function App() {
@@ -122,16 +118,7 @@ function App() {
               : "Could not load the catalogue",
           );
         const result: Listing | Detail = await response.json();
-        document.title =
-          ("id" in result
-            ? result.title + " " + result.category + " Lamp"
-            : term
-              ? "Search for " + term
-              : category
-                ? category + " lamps"
-                : all
-                  ? "All lighting"
-                  : "Lighting studio") + " · Lumen";
+        document.title = pageTitle(result) + " · Lumen";
         set(result);
       })
       .catch(() => fail("Could not load the catalogue"));
@@ -139,13 +126,18 @@ function App() {
   const active =
     data && "id" in data
       ? categoryUrl(data.category)
-      : all
-        ? "?all"
-        : filter || "/";
+      : saved
+        ? "?saved"
+        : all
+          ? "?all"
+          : filter || "/";
   return (
     <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
       <Header categories={data?.categories ?? []} active={active} />
-      <main>
+      <main id="main">
         {error ? (
           <div role="alert" className="wrap empty">
             <p>{error}</p>
@@ -160,7 +152,13 @@ function App() {
         ) : "id" in data ? (
           <ProductPage product={data} />
         ) : (
-          <Catalogue data={data} term={term} category={category} all={all} />
+          <Catalogue
+            data={data}
+            term={term}
+            category={category}
+            all={all}
+            saved={saved}
+          />
         )}
       </main>
       <footer className="wrap">
@@ -172,4 +170,8 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  <Shortlist>
+    <App />
+  </Shortlist>,
+);

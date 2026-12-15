@@ -108,3 +108,44 @@ it("addresses sales and sets the customer's email only as the reply address", as
   expect(mail.text).toContain("Sola Table Lamp");
   expect(mail.text).toContain("Is this available?");
 });
+
+it("searches finish and placement", async () => {
+  for (const [q, id] of [
+    ["polished brass", 4],
+    ["reading corner", 6],
+  ] as const) {
+    const { body } = await api.get("/api/products").query({ q }).expect(200);
+    expect(body.items).toMatchObject([{ id }]);
+  }
+});
+it("rejects oversize content, malformed JSON and unexpected recipient data", async () => {
+  const notify = vi.fn(async () => {});
+  const app = request(createApp(localSource, notify));
+  await app
+    .post("/api/enquiries")
+    .send({ ...contact, message: "x".repeat(1001) })
+    .expect(400);
+  await app
+    .post("/api/enquiries")
+    .send({ ...contact, message: "x".repeat(9000) })
+    .expect(413);
+  await app
+    .post("/api/enquiries")
+    .set("Content-Type", "application/json")
+    .send("{")
+    .expect(400);
+  await app
+    .post("/api/enquiries")
+    .send({ ...contact, subject: "Override" })
+    .expect(400);
+  expect(notify).not.toHaveBeenCalled();
+});
+it("limits repeated enquiries without blocking product reads", async () => {
+  const notify = vi.fn(async () => {});
+  const client = request(createApp(localSource, notify));
+  for (let i = 0; i < 10; i++)
+    await client.post("/api/enquiries").send(contact).expect(204);
+  await client.post("/api/enquiries").send(contact).expect(429);
+  await client.get("/api/products").expect(200);
+  expect(notify).toHaveBeenCalledTimes(10);
+});
