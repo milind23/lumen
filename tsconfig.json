@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["api", "shared", "web", "tests"]
+  "include": ["api", "shared", "web", "tests", "e2e", "playwright.config.ts"]
 }

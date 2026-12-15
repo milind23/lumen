@@ -39,6 +39,8 @@ npm test
 npm run build
 ```
 
+The optional end-to-end suite exercises the running Compose app and writes a synthetic email to local Mailpit. After npm ci, install Chromium once with `npx playwright install chromium` and run `npm run test:browser`. These checks are separate from the one-command reviewer setup.
+
 For development without the app container, run `docker compose up -d inbox` and then `npm start` after building. Rebuild after client edits. Stop any other app instance first.
 
 ## Change the catalogue

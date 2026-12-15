@@ -3,3 +3,5 @@ dist
 .env
 coverage
 history.bundle
+test-results
+playwright-report

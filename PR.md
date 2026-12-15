@@ -7,6 +7,8 @@ A visitor can browse five owner-selected lamps, compare ranked categories, searc
 - Home is curated. Category pages label the two highest ratings and show the remaining options once.
 - Local photos and inventory keep the demo independent of external product services.
 - ProductSource and NotifySales isolate the data source and mail provider. There is no cart or account flow.
+- The room guide and saved list help customers narrow the selection. Sorting never changes the rating badges.
+- The optional browser suite covers all five acceptance paths. TESTING.md includes the expected fixtures and a manual outage drill.
 
 ## Walkthrough
 

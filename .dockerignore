@@ -4,3 +4,5 @@ dist
 coverage
 .git
 history.bundle
+test-results
+playwright-report

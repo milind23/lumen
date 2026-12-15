@@ -16,3 +16,5 @@ These photographs are provided under the [Unsplash License](https://unsplash.com
 - Dew — [Dan DeAlmeida](https://unsplash.com/photos/lighted-pendant-lamp-ODNe1jriB4Y)
 
 DM Sans and Instrument Serif are bundled through Fontsource. Their SIL Open Font Licenses are included in the public fonts directory.
+
+The Lumen pendant brand mark was generated with OpenAI image generation and packaged as a local transparent PNG.
