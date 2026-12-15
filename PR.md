@@ -1,22 +1,28 @@
-## Add the Lumen lighting catalogue and local sales inbox
+# Add Lumen’s product catalogue and local sales inbox
 
-A visitor can browse five owner-selected lamps, compare ranked categories, search, inspect a lamp and contact sales. Every product lookup goes through Express. Mailpit captures enquiries locally. Failure leaves the contact form intact.
+Customers can browse five owner-selected lamps, compare top-rated products by category, search the full catalogue and enquire about one lamp. The local sales inbox makes the complete flow reviewable without credentials.
 
-## Decisions for review
+## Review in three steps
 
-- Home is curated. Category pages label the two highest ratings and show the remaining options once.
-- Local photos and inventory keep the demo independent of external product services.
-- ProductSource and NotifySales isolate the data source and mail provider. There is no cart or account flow.
-- The room guide and saved list help customers narrow the selection. Sorting never changes the rating badges.
-- The optional browser suite covers all five acceptance paths. TESTING.md includes the expected fixtures and a manual outage drill.
+1. Run `docker compose up --build`. Open [Lumen](http://localhost:3000) and [Mailpit](http://localhost:8025).
+2. Open Table and sort by lowest price. Fold moves first while Orbit and Sola keep their badges. Home still has its original five picks.
+3. Search for `mushroom`, open Sola and send a fictional enquiry. Check the confirmation, product ID, message and reply address in Mailpit.
 
-## Walkthrough
+## Engineering choices
 
-Use the Docker command in README.md. Open Table, search for mushroom and enquire about Sola. Inspect the product ID, reply address and body in Mailpit. Repeat with the inbox stopped to check failure handling.
+- The server reads validated local fixtures through `ProductSource`. The same selection function handles the five owner picks, category ranking and search. The client never contacts a third-party product service.
+- `createApp(source, notify)` exposes the two replaceable dependencies. The route owns product lookup and the server chooses the recipient. Injecting a rejecting sender makes the failure path reproducible.
+- The customer sees a thank-you message only after SMTP acceptance. A failed send leaves the draft available. An ambiguous timeout can still cause a duplicate on retry.
 
-## Verification to record
+One correction worth reviewing is the home-page selection. The first implementation silently dropped missing IDs. Startup now rejects missing or repeated picks. The regression cases are in `tests/api.test.ts`.
 
-- [ ] Type checking, API and React tests
-- [ ] Clean Compose startup in under ten minutes
-- [ ] Desktop and mobile review, including successful delivery and SMTP failure
-- [ ] Personal code review, AI notes and actual time spent
+## Verification
+
+The developer reported a successful local app build. The following checks still need recorded results.
+
+- [ ] Fresh Compose startup within ten minutes
+- [ ] Type checking and 21 API and component cases
+- [ ] Nine Chromium scenarios, including a matching message in Mailpit
+- [ ] Stopped-inbox recovery and keyboard walkthrough
+
+See `ARCHITECTURE.md` for the request diagrams, `DECISIONS.md` for trade-offs, `TESTING.md` for reproducible checks and `AI_USAGE.md` for the review history.

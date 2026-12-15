@@ -1,6 +1,20 @@
 # Lumen · Acceptance checklist
 
-Start with the five required flows. A locally running app confirms startup. An enquiry passes only when the thank-you message and the matching sales email are both present. Record actual results against the version you intend to submit.
+[Setup](README.md) · [Architecture](ARCHITECTURE.md) · [Decision record](DECISIONS.md)
+
+An enquiry passes only when the thank-you message and the matching sales email are both present. Record results against the commit under review.
+
+## Coverage by requirement
+
+| Flow | Rule under review | Implementation | Automated evidence |
+|---|---|---|---|
+| Home | Exactly five distinct owner picks, in order | [Selection](api/catalogue.ts) and [startup checks](api/local-source.ts) | [API](tests/api.test.ts) rejects invalid picks. [Grid](tests/catalogue.test.tsx) checks the links. |
+| Category | Ranking is scoped to the category and independent of display order | [Ranking](api/catalogue.ts) and [tiles](web/Catalogue.tsx) | [Browser](e2e/catalogue.pw.ts) covers all three categories. [Component](tests/catalogue.test.tsx) checks badges after sorting. |
+| Search | Only matching products appear | [Query validation](api/app.ts) and [matching](api/catalogue.ts) | [API](tests/api.test.ts) covers trimming, case, display text, finish, placement and empty results. |
+| Details | A tile opens the correct product and a URL can be reloaded | [Product page](web/ProductPage.tsx) | [Browser](e2e/catalogue.pw.ts) checks reload, photo dismissal and an unknown product. |
+| Enquiry | No false confirmation and one matching email for the successful submission | [Form](web/Enquire.tsx), [route](api/app.ts) and [message](api/mail.ts) | [Component](tests/enquire.test.tsx) covers the draft and pending state. [Browser](e2e/catalogue.pw.ts) checks actual Mailpit receipt. |
+
+These links identify checks in the repository. Their presence alone does not establish a passing run.
 
 ## Setup
 
@@ -29,6 +43,24 @@ Open the [catalogue](http://localhost:3000) and [Mailpit](http://localhost:8025)
 | E2 | Inspect the email from E1. | To sales@lumen.test, From catalogue@lumen.test, Reply-To sam@example.org, subject Product enquiry #1 — Sola. The body identifies Sola Table Lamp (#1), the name, email and exact message. |
 | E3 | Reopen the product. Submit once with no optional message. | Thank-you message and one email containing the default text “No additional message.” |
 
+## Submission states
+
+The form keeps the draft in its inputs while it stays mounted. Refreshing the page discards the draft.
+
+```mermaid
+flowchart TD
+    Edit["Contact details"] --> Valid{"Input valid?"}
+    Valid -->|"No"| Fix["Show validation feedback"]
+    Fix --> Edit
+    Valid -->|"Yes"| Wait["Disable form while sending"]
+    Wait --> Result{"Response"}
+    Result -->|"204"| Done["Replace form with thank-you"]
+    Result -->|"429"| Limit["Ask customer to wait"]
+    Result -->|"Other error or network failure"| Failed["Show failure and preserve draft"]
+    Limit --> Edit
+    Failed --> Edit
+```
+
 ## Failure paths worth demonstrating
 
 | ID | Action | Expected result |
@@ -41,7 +73,7 @@ Open the [catalogue](http://localhost:3000) and [Mailpit](http://localhost:8025)
 
 ### Real SMTP outage drill
 
-Keep the app running. Use a second terminal in the same folder. This temporarily pauses the local inbox. It does not remove the container.
+Keep the app running. Use a second terminal in the same folder. This temporarily stops the local inbox service and keeps its container.
 
 1. Run `docker compose stop inbox`.
 2. Submit a new enquiry for Arc with a unique message. Expect an error and a preserved draft. Do not reload the page.
@@ -64,7 +96,7 @@ Keep the app running. Use a second terminal in the same folder. This temporarily
 
 ## Optional automated checks
 
-Use Node 24 and npm in another terminal. Unit and component checks use injected senders. The browser suite requires the new Compose stack already running and one Chromium download.
+Use Node 24 and npm in another terminal. Unit and component checks use injected senders. The browser suite requires the Compose stack already running and one Chromium download.
 
 ```sh
 npm ci
@@ -74,11 +106,18 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-- The 21 Vitest cases cover API rules, validation, mail composition, pending, failure and retry behaviour, display and saving.
-- The 9 Playwright scenarios cover the live catalogue, all categories, search, navigation, mobile saving and a complete enquiry. One case submits a synthetic email to the local inbox and looks it up by a unique marker. It leaves existing mail intact. A separate error case simulates HTTP 503. Use the manual outage drill for the actual stopped service.
+- The delivery scenario submits one synthetic enquiry and leaves existing messages intact.
 - The browser suite connects to 127.0.0.1 on ports 3000 and 8025. If you override SALES_EMAIL for Compose, export the same value in the test terminal. Use the provided local setup with no external mail relay.
 - Failure screenshots go to test-results. To watch a local browser run, use `npm run test:browser -- --headed`. For the separate frontend production build use `npm run build`.
 - On macOS, Chrome or Safari manual review is useful in addition to the included Chromium coverage.
+
+## What each test layer proves
+
+| Layer | Cases | Scope and limits |
+|---|---:|---|
+| Supertest and Vitest | 13 | Runs Express with injected senders. Checks routing, validation, selection and message construction. SMTP is outside this layer. |
+| React Testing Library | 8 | Five catalogue and three enquiry cases exercise UI state in jsdom. A real browser is still needed for layout and keyboard review. |
+| Playwright | 9 | Runs against the local app. The delivery case searches Mailpit by a unique marker. The failure case intercepts HTTP responses, so a real SMTP failure still needs the drill above. |
 
 ## Record before submitting
 
