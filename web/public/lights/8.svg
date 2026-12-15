@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 390">
+<defs><linearGradient id="metal"><stop stop-color="#727644"/><stop offset=".32" stop-color="#727644"/><stop offset="1" stop-color="#393b22"/></linearGradient>
+<radialGradient id="glass" cx=".38" cy=".32" r=".7"><stop stop-color="#fff"/><stop offset=".7" stop-color="#fff5da"/><stop offset="1" stop-color="#dbc699"/></radialGradient></defs>
+<rect width="400" height="390" fill="#e6e6d4"/><g fill="url(#metal)"><path d="M200 0V126" stroke="#34312d" stroke-width="4"/><rect x="185" y="90" width="30" height="48" rx="5"/><path d="M163 119H237Q242 211 318 266H82Q158 211 163 119"/></g></svg>

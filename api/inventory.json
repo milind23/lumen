@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1,
+    "title": "Sola",
+    "category": "Table",
+    "price": 185,
+    "rating": 4.8,
+    "description": "A low mushroom shade casts a soft pool of light over a bedside table.",
+    "image": "/lights/1.svg"
+  },
+  {
+    "id": 2,
+    "title": "Fold",
+    "category": "Table",
+    "price": 140,
+    "rating": 4.6,
+    "description": "A pleated linen cone with a turned oak stem for quiet reading corners.",
+    "image": "/lights/2.svg"
+  },
+  {
+    "id": 3,
+    "title": "Orbit",
+    "category": "Table",
+    "price": 210,
+    "rating": 4.9,
+    "description": "An opal globe balanced on a cylindrical base of forest green steel.",
+    "image": "/lights/3.svg"
+  },
+  {
+    "id": 4,
+    "title": "Arc",
+    "category": "Floor",
+    "price": 380,
+    "rating": 4.9,
+    "description": "A sweeping brass arm brings warm light over a sofa or armchair.",
+    "image": "/lights/4.svg"
+  },
+  {
+    "id": 5,
+    "title": "Reed",
+    "category": "Floor",
+    "price": 295,
+    "rating": 4.7,
+    "description": "A narrow drum in natural linen on a slender charcoal pedestal.",
+    "image": "/lights/5.svg"
+  },
+  {
+    "id": 6,
+    "title": "Lido",
+    "category": "Floor",
+    "price": 320,
+    "rating": 4.5,
+    "description": "A wide enamel shade and a weighted foot in deep ocean blue.",
+    "image": "/lights/6.svg"
+  },
+  {
+    "id": 7,
+    "title": "Halo",
+    "category": "Pendant",
+    "price": 245,
+    "rating": 4.9,
+    "description": "A suspended terracotta dome with a warm ivory interior for dining spaces.",
+    "image": "/lights/7.svg"
+  },
+  {
+    "id": 8,
+    "title": "Bell",
+    "category": "Pendant",
+    "price": 190,
+    "rating": 4.6,
+    "description": "A flared olive shade directs light down onto a kitchen island.",
+    "image": "/lights/8.svg"
+  },
+  {
+    "id": 9,
+    "title": "Pearl",
+    "category": "Pendant",
+    "price": 225,
+    "rating": 4.8,
+    "description": "A frosted glass sphere suspended from a slim brass socket.",
+    "image": "/lights/9.svg"
+  }
+]
