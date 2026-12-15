@@ -6,13 +6,14 @@ The implementation is on [`feature/catalogue`](https://github.com/milind23/lumen
 
 ## Run locally
 
-With Docker Desktop running, clone the implementation branch and start both services.
+Start Docker Desktop. Run these commands in order.
 
 ```sh
-git clone --branch feature/catalogue https://github.com/milind23/lumen.git && cd lumen
+git clone --branch feature/catalogue https://github.com/milind23/lumen.git
+cd lumen
 docker compose up --build
 ```
 
-Open [Lumen](http://localhost:3000) and [Mailpit](http://localhost:8025). Use fictional contact details for enquiries.
+Open [Lumen](http://localhost:3000) and [Mailpit](http://localhost:8025). Press `Ctrl+C` to stop.
 
 [Setup and walkthrough](https://github.com/milind23/lumen/blob/feature/catalogue/README.md) · [Architecture](https://github.com/milind23/lumen/blob/feature/catalogue/ARCHITECTURE.md) · [Decisions](https://github.com/milind23/lumen/blob/feature/catalogue/DECISIONS.md) · [Testing](https://github.com/milind23/lumen/blob/feature/catalogue/TESTING.md) · [AI usage](https://github.com/milind23/lumen/blob/feature/catalogue/AI_USAGE.md)
